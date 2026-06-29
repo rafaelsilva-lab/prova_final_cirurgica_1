@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transplantes de Órgãos e Tecidos - Guia de Estudos</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --roxo: #5B21B6;
+    --roxo-escuro: #3B0764;
+    --roxo-medio: #7C3AED;
+    --roxo-claro: #EDE9FE;
+    --vinho: #6B21A8;
+    --branco: #ffffff;
+    --cinza-claro: #F8F7FF;
+    --cinza-borda: #DDD6FE;
+    --texto-escuro: #1E1B4B;
+    --texto-medio: #4C1D95;
+    --verde-check: #059669;
+    --verde-bg: #D1FAE5;
+    --vermelho: #B91C1C;
+    --vermelho-bg: #FEE2E2;
+    --amarelo: #D97706;
+    --amarelo-bg: #FEF3C7;
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(135deg, #3B0764 0%, #5B21B6 50%, #7C3AED 100%);
+    min-height: 100vh;
+    padding: 0;
+    margin: 0;
+  }
+
+  .app {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  .header {
+    text-align: center;
+    padding: 40px 20px 30px;
+    color: white;
+  }
+
+  .header .logo-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .logo-icon {
+    width: 52px;
+    height: 52px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    backdrop-filter: blur(4px);
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+
+  .header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+
+  .header .subtitle {
+    font-size: 15px;
+    opacity: 0.85;
+    margin-top: 8px;
+    font-weight: 400;
+  }
+
+  .header .turma-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 20px;
+    padding: 4px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 10px;
+    backdrop-filter: blur(4px);
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 6px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 6px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    backdrop-filter: blur(4px);
+  }
+
+  .nav-tab {
+    flex: 1;
+    min-width: 80px;
+    padding: 10px 8px;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    color: rgba(255,255,255,0.7);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    letter-spacing: 0.3px;
+  }
+
+  .nav-tab:hover {
+    background: rgba(255,255,255,0.15);
+    color: white;
+  }
+
+  .nav-tab.active {
+    background: white;
+    color: var(--roxo-escuro);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+
+  .nav-tab .tab-emoji {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 3px;
+  }
+
+  .section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--roxo-claro);
+  }
+
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--roxo), var(--roxo-medio));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--texto-escuro);
+    line-height: 1.3;
+  }
+
+  .card-subtitle {
+    font-size: 12px;
+    color: var(--texto-medio);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  .info-box {
+    background: var(--cinza-claro);
+    border-left: 4px solid var(--roxo);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+
+  .info-box h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--roxo-escuro);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .info-box p, .info-box li {
+    font-size: 14px;
+    color: #374151;
+    line-height: 1.6;
+  }
+
+  .info-box ul { padding-left: 16px; }
+  .info-box li { margin-bottom: 4px; }
+
+  .alert-box {
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .alert-danger { background: var(--vermelho-bg); border: 1px solid #FCA5A5; }
+  .alert-success { background: var(--verde-bg); border: 1px solid #6EE7B7; }
+  .alert-warning { background: var(--amarelo-bg); border: 1px solid #FCD34D; }
+  .alert-info { background: var(--roxo-claro); border: 1px solid var(--cinza-borda); }
+
+  .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  .alert-box p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #374151;
+  }
+
+  .alert-box strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #1F2937;
+  }
+
+  .tag-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .tag-card {
+    background: var(--cinza-claro);
+    border: 1.5px solid var(--cinza-borda);
+    border-radius: 12px;
+    padding: 14px;
+    transition: all 0.2s;
+  }
+
+  .tag-card:hover {
+    border-color: var(--roxo);
+    background: var(--roxo-claro);
+    transform: translateY(-2px);
+  }
+
+  .tag-card .tag-nome {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--roxo-escuro);
+    margin-bottom: 6px;
+  }
+
+  .tag-card .tag-def {
+    font-size: 12px;
+    color: #4B5563;
+    line-height: 1.5;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--roxo), var(--cinza-borda));
+    border-radius: 2px;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -22px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    background: white;
+    border: 3px solid var(--roxo);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--roxo-claro);
+  }
+
+  .timeline-item .step-num {
+    display: inline-block;
+    background: var(--roxo);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-bottom: 6px;
+  }
+
+  .timeline-item h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--texto-escuro);
+    margin-bottom: 6px;
+  }
+
+  .timeline-item p {
+    font-size: 13px;
+    color: #4B5563;
+    line-height: 1.6;
+  }
+
+  .table-wrapper {
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid var(--cinza-borda);
+    margin-bottom: 16px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  thead {
+    background: linear-gradient(135deg, var(--roxo-escuro), var(--roxo));
+    color: white;
+  }
+
+  thead th {
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--cinza-borda);
+    transition: background 0.15s;
+  }
+
+  tbody tr:hover { background: var(--cinza-claro); }
+  tbody tr:last-child { border-bottom: none; }
+
+  tbody td {
+    padding: 11px 14px;
+    color: #374151;
+    line-height: 1.4;
+  }
+
+  tbody tr:nth-child(even) { background: #FAF9FF; }
+  tbody tr:nth-child(even):hover { background: var(--cinza-claro); }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .badge-roxo { background: var(--roxo-claro); color: var(--roxo-escuro); }
+  .badge-vermelho { background: var(--vermelho-bg); color: var(--vermelho); }
+  .badge-verde { background: var(--verde-bg); color: #065F46; }
+  .badge-amarelo { background: var(--amarelo-bg); color: #92400E; }
+
+  .quiz-area { }
+
+  .quiz-q {
+    background: var(--cinza-claro);
+    border: 1.5px solid var(--cinza-borda);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+
+  .quiz-q .q-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--roxo-medio);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .quiz-q .q-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--texto-escuro);
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+
+  .q-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .q-option {
+    padding: 10px 14px;
+    background: white;
+    border: 1.5px solid var(--cinza-borda);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #374151;
+    text-align: left;
+    transition: all 0.15s;
+    line-height: 1.4;
+  }
+
+  .q-option:hover { border-color: var(--roxo); background: var(--roxo-claro); color: var(--roxo-escuro); }
+  .q-option.correct { border-color: var(--verde-check); background: var(--verde-bg); color: #065F46; font-weight: 600; }
+  .q-option.wrong { border-color: var(--vermelho); background: var(--vermelho-bg); color: var(--vermelho); }
+  .q-option.disabled { pointer-events: none; opacity: 0.6; }
+
+  .q-feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    display: none;
+  }
+
+  .q-feedback.show { display: block; }
+  .q-feedback.ok { background: var(--verde-bg); color: #065F46; border: 1px solid #6EE7B7; }
+  .q-feedback.err { background: var(--vermelho-bg); color: var(--vermelho); border: 1px solid #FCA5A5; }
+
+  .score-bar {
+    background: white;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1.5px solid var(--cinza-borda);
+  }
+
+  .score-label {
+    font-size: 13px;
+    color: #6B7280;
+    font-weight: 500;
+  }
+
+  .score-num {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--roxo);
+  }
+
+  .score-bar .reset-btn {
+    padding: 8px 16px;
+    background: var(--roxo);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .score-bar .reset-btn:hover { background: var(--roxo-escuro); }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .mini-card {
+    background: var(--cinza-claro);
+    border: 1.5px solid var(--cinza-borda);
+    border-radius: 10px;
+    padding: 14px;
+  }
+
+  .mini-card h5 {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--roxo-escuro);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .mini-card p, .mini-card li {
+    font-size: 12px;
+    color: #374151;
+    line-height: 1.5;
+  }
+
+  .mini-card ul { padding-left: 14px; }
+  .mini-card li { margin-bottom: 3px; }
+
+  .section-title-strip {
+    background: linear-gradient(135deg, var(--roxo-escuro), var(--roxo));
+    color: white;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  @media (max-width: 600px) {
+    .two-col { grid-template-columns: 1fr; }
+    .tag-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 22px; }
+    .nav-tab { font-size: 11px; min-width: 65px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="logo-area">
+      <div class="logo-icon">🏥</div>
+    </div>
+    <h1>Transplantes de Órgãos e Tecidos</h1>
+    <p class="subtitle">Guia de estudos — Aula 02 · Patrícia Silva</p>
+    <div class="turma-badge">📚 Turma 8N · Faculdade de Saúde Santa Casa BH</div>
+  </div>
+
+  <div class="nav-tabs" role="tablist">
+    <button class="nav-tab active" onclick="showTab('morte', this)">
+      <span class="tab-emoji">🧠</span>Morte Encefálica
+    </button>
+    <button class="nav-tab" onclick="showTab('tipos', this)">
+      <span class="tab-emoji">🔬</span>Tipos
+    </button>
+    <button class="nav-tab" onclick="showTab('rejeicao', this)">
+      <span class="tab-emoji">⚠️</span>Rejeição
+    </button>
+    <button class="nav-tab" onclick="showTab('orgaos', this)">
+      <span class="tab-emoji">💊</span>Órgãos & Tecidos
+    </button>
+    <button class="nav-tab" onclick="showTab('doador', this)">
+      <span class="tab-emoji">👤</span>Doador
+    </button>
+    <button class="nav-tab" onclick="showTab('quiz', this)">
+      <span class="tab-emoji">❓</span>Quiz
+    </button>
+  </div>
+
+  <!-- MORTE ENCEFÁLICA -->
+  <div class="section active" id="tab-morte">
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🧠</div>
+        <div>
+          <div class="card-title">Morte Encefálica — Conceito e Base Legal</div>
+          <div class="card-subtitle">Resolução CFM nº 2.173/2017 · Res. 1480/97</div>
+        </div>
+      </div>
+
+      <div class="alert-box alert-info">
+        <span class="alert-icon">📋</span>
+        <div>
+          <strong>Notificação obrigatória</strong>
+          Todo estabelecimento de saúde deve notificar as CNCDOs (Centrais de Notificação, Captação e Distribuição de Órgãos) ao constatar morte encefálica — independente do desejo familiar ou condição clínica do doador.
+        </div>
+      </div>
+
+      <div class="section-title-strip">🔍 Pré-requisitos ANTES do diagnóstico</div>
+
+      <div class="tag-grid">
+        <div class="tag-card">
+          <div class="tag-nome">🪪 Identificação</div>
+          <div class="tag-def">Paciente com identificação e registro hospitalar confirmados.</div>
+        </div>
+        <div class="tag-card">
+          <div class="tag-nome">❓ Causa do coma</div>
+          <div class="tag-def">Causa conhecida e estabelecida — sem etiologia desconhecida.</div>
+        </div>
+        <div class="tag-card">
+          <div class="tag-nome">🌡️ Sem hipotermia</div>
+          <div class="tag-def">Temperatura corporal maior que 35°C. Abaixo disso invalida o diagnóstico.</div>
+        </div>
+        <div class="tag-card">
+          <div class="tag-nome">💊 Sem depressores</div>
+          <div class="tag-def">Paciente não pode estar usando drogas depressoras do Sistema Nervoso Central.</div>
+        </div>
+        <div class="tag-card">
+          <div class="tag-nome">💉 Sem hipotensão</div>
+          <div class="tag-def">Paciente não deve estar em hipotensão arterial no momento da avaliação.</div>
+        </div>
+      </div>
+
+      <div class="section-title-strip">⚙️ Protocolo de diagnóstico</div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="step-num">PASSO 1</div>
+          <h4>Dois exames neurológicos</h4>
+          <p>Avaliação da integridade do tronco cerebral por dois médicos distintos, <strong>não participantes</strong> das equipes de captação e transplante. Intervalo mínimo entre os exames definido pela idade do paciente (acima de 2 anos: mínimo 1 hora).</p>
+        </div>
+        <div class="timeline-item">
+          <div class="step-num">PASSO 2</div>
+          <h4>Exame complementar obrigatório</h4>
+          <p>Após o segundo exame clínico, realizar exame complementar que demonstre ausência de: perfusão sanguínea cerebral, atividade elétrica cerebral <strong>ou</strong> atividade metabólica cerebral.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="step-num">PASSO 3</div>
+          <h4>Notificação à CNCDO</h4>
+          <p>Médico telefona para a Central do Estado informando: nome, idade, causa da morte e hospital. O óbito é constatado no momento do diagnóstico, com registro de data e horário.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="step-num">PASSO 4</div>
+          <h4>Consentimento familiar</h4>
+          <p>Família é consultada de forma clara e objetiva, com a informação de que "a pessoa está morta e os órgãos podem ser doados." Abordagem em ambiente propício, por médico assistente, UTI ou equipe de captação.</p>
+        </div>
+      </div>
+
+      <div class="alert-box alert-warning">
+        <span class="alert-icon">⚠️</span>
+        <div>
+          <strong>Coma aperceptivo</strong>
+          O diagnóstico exige coma aperceptivo com ausência de atividade motora supraespinal e apneia. Qualquer reflexo de tronco presente invalida o diagnóstico de ME.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPOS DE TRANSPLANTE -->
+  <div class="section" id="tab-tipos">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🔬</div>
+        <div>
+          <div class="card-title">Classificação dos Transplantes</div>
+          <div class="card-subtitle">4 tipos fundamentais segundo origem do doador</div>
+        </div>
+      </div>
+
+      <div class="tag-grid">
+        <div class="tag-card">
+          <div class="tag-nome">🔄 Autotransplante (autólogo)</div>
+          <div class="tag-def">Doador = receptor. Transplante do próprio indivíduo. Usado em Testemunhas de Jeová. Não há risco de rejeição.</div>
+        </div>
+        <div class="tag-card">
+          <div class="tag-nome">👯 Isotransplante (isogênico)</div>
+          <div class="tag-def">Entre indivíduos de <em>idêntica</em> constituição genética (gêmeos idênticos). Baixíssima rejeição.</div>
+        </div>
+        <div class="tag-card">
+          <div class="tag-nome">👥 Alotransplante (alogênico)</div>
+          <div class="tag-def">Mesma espécie, genética diferente. É o mais comum. Necessita imunossupressão.</div>
+        </div>
+        <div class="tag-card">
+          <div class="tag-nome">🐖 Xenotransplante (xenogênico)</div>
+          <div class="tag-def">Entre espécies diferentes (ex: porco → humano). Alto risco de rejeição. Em pesquisa.</div>
+        </div>
+      </div>
+
+      <div class="section-title-strip">📋 Tipos de transplante por órgão</div>
+
+      <div class="two-col">
+        <div class="mini-card">
+          <h5>🫘 Renal</h5>
+          <p>Indicado para doença renal crônica avançada. Avaliação por nefrologista com exames de sangue, urina e imagem.</p>
+        </div>
+        <div class="mini-card">
+          <h5>🫀 Cardíaco</h5>
+          <p>Padrão-ouro para insuficiência cardíaca refratária. Modalidades: ortotópico (coração removido) e heterotópico (coração mantido).</p>
+        </div>
+        <div class="mini-card">
+          <h5>🫁 Pulmonar</h5>
+          <p>99% de doadores com ME. Pode ser unilateral, bilateral ou combinado (pulmão + coração). 1º ano é mais crítico; no Brasil, 85% de sobrevida no 1º ano.</p>
+        </div>
+        <div class="mini-card">
+          <h5>🏥 Hepático</h5>
+          <p>Hepatopatias crônicas avançadas. Sobrevivência global de ~80% em 3 anos. Indicações: cirrose viral, alcoólica, autoimune, tumores hepáticos, atresia biliar.</p>
+        </div>
+        <div class="mini-card">
+          <h5>🦴 Medula Óssea</h5>
+          <p>~80 doenças indicadas. Leucemias, linfomas, anemias aplásticas, mieloma múltiplo. Autólogo vs. alogênico (REDOME → REREME).</p>
+        </div>
+        <div class="mini-card">
+          <h5>👁️ Córnea</h5>
+          <p>Alta taxa de sucesso. Disponível no SUS. Indicada quando transparência ou curvatura comprometidas, traumas, ceratocone.</p>
+        </div>
+        <div class="mini-card">
+          <h5>🦷 Pâncreas</h5>
+          <p>Diabetes tipo 1 sem controle ou com complicações graves (nefropatia). Modalidades: isolado, duplo (pâncreas + rim), pós-rim.</p>
+        </div>
+        <div class="mini-card">
+          <h5>🩹 Pele</h5>
+          <p>Auto-enxerto, homoenxerto ou xenoenxerto. Indicado para defeitos cutâneos extensos. A pele enxertada deve conter epiderme e derme.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REJEIÇÃO -->
+  <div class="section" id="tab-rejeicao">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">⚠️</div>
+        <div>
+          <div class="card-title">Rejeição e Imunossupressão</div>
+          <div class="card-subtitle">Mecanismos, classificação e terapêutica</div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h4>Mecanismo da rejeição</h4>
+        <p>O receptor reconhece o tecido enxertado como estranho por meio dos antígenos HLA (sistema de histocompatibilidade principal). A reação envolve <strong>imunidade mediada por células T</strong> e <strong>anticorpos circulantes</strong> — um ou ambos os mecanismos participam, definindo os achados histopatológicos.</p>
+      </div>
+
+      <div class="section-title-strip">📊 Classificação da Rejeição — para não esquecer</div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Subtipo</th>
+              <th>Tempo</th>
+              <th>Mecanismo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-vermelho">Hiperaguda</span></td>
+              <td>Imediata</td>
+              <td>Minutos</td>
+              <td>Anticorpos pré-formados</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-vermelho">Hiperaguda</span></td>
+              <td>Acelerada</td>
+              <td>1–5 dias</td>
+              <td>Ativação de células T</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-amarelo">Aguda</span></td>
+              <td>Celular</td>
+              <td>Dias a semanas</td>
+              <td>Ativação de células T</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-amarelo">Aguda</span></td>
+              <td>Humoral</td>
+              <td>Dias a semanas</td>
+              <td>Anticorpos</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-roxo">Crônica</span></td>
+              <td>—</td>
+              <td>Meses a anos</td>
+              <td>Células T + anticorpos</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-title-strip">💊 Terapia Imunossupressora</div>
+
+      <div class="tag-grid">
+        <div class="tag-card">
+          <div class="tag-nome">🧪 Antimetabólitos</div>
+          <div class="tag-def"><strong>Azatioprina e Metotrexate.</strong> Usados na imunossupressão crônica. Inibem proliferação celular.</div>
+        </div>
+        <div class="tag-card">
+          <div class="tag-nome">💉 Corticosteroides</div>
+          <div class="tag-def">Anti-inflamatórios desde os anos 60. Bloqueiam produção de células apresentadoras de antígenos. Associados à Azatioprina para evitar rejeição aguda.</div>
+        </div>
+        <div class="tag-card">
+          <div class="tag-nome">🍄 Metabólitos Fúngicos</div>
+          <div class="tag-def"><strong>Ciclosporina e Tacrolimus</strong> — derivados de fungos. Revolucionaram a transplantação. Maioria dos pacientes deve usar enquanto o transplante funcionar.</div>
+        </div>
+        <div class="tag-card">
+          <div class="tag-nome">☢️ Radiação X</div>
+          <div class="tag-def">Linfócitos são sensíveis aos raios-X. Irradiação de nódulos linfáticos, timo e baço antes do transplante para eliminar linfócitos do receptor.</div>
+        </div>
+        <div class="tag-card">
+          <div class="tag-nome">🧬 Terapia Antilinfócito</div>
+          <div class="tag-def"><strong>ATGAM</strong> (anticorpo policlonal) + <strong>OKT3</strong> (monoclonal). Redução rápida de linfócitos T. Usada preventivamente ou em rejeição aguda estabelecida.</div>
+        </div>
+      </div>
+
+      <div class="alert-box alert-danger">
+        <span class="alert-icon">🔴</span>
+        <div>
+          <strong>DECH — Doença do Enxerto contra Hospedeiro</strong>
+          Ocorre no transplante de medula óssea quando o enxerto ataca o receptor imunossuprimido. Alvos: pele, fígado, mucosa GI, medula óssea. Forma crônica: 25% dos receptores. Casos graves (diarreia + lesões bolhosas): fatal em 1/3 dos casos.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÓRGÃOS E TECIDOS -->
+  <div class="section" id="tab-orgaos">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">⏱️</div>
+        <div>
+          <div class="card-title">Tempos de Preservação e Conservação</div>
+          <div class="card-subtitle">Cruciais para a prova — memorize!</div>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Órgão/Tecido</th>
+              <th>Tempo máx. para retirada</th>
+              <th>Preservação extracorpórea</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>👁️ <strong>Córneas</strong></td>
+              <td>8h pós PC</td>
+              <td><span class="badge badge-roxo">30 dias</span></td>
+            </tr>
+            <tr>
+              <td>🦴 <strong>Ossos</strong></td>
+              <td>6h pós PC</td>
+              <td><span class="badge badge-roxo">Até 5 anos</span></td>
+            </tr>
+            <tr>
+              <td>🫘 <strong>Rins</strong></td>
+              <td>Até 30min pós PC</td>
+              <td><span class="badge badge-amarelo">Até 48h</span></td>
+            </tr>
+            <tr>
+              <td>🫀 <strong>Coração</strong></td>
+              <td>Antes da PC</td>
+              <td><span class="badge badge-vermelho">4–6 horas</span></td>
+            </tr>
+            <tr>
+              <td>🫁 <strong>Pulmões</strong></td>
+              <td>Antes da PC</td>
+              <td><span class="badge badge-vermelho">4–6 horas</span></td>
+            </tr>
+            <tr>
+              <td>🏥 <strong>Fígado</strong></td>
+              <td>Antes da PC</td>
+              <td><span class="badge badge-amarelo">12–24 horas</span></td>
+            </tr>
+            <tr>
+              <td>🦠 <strong>Pâncreas</strong></td>
+              <td>Antes da PC</td>
+              <td><span class="badge badge-amarelo">12–24 horas</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="alert-box alert-info">
+        <span class="alert-icon">💡</span>
+        <div>
+          <strong>Macete de memória — ordem por preservação</strong>
+          Osso (5 anos) → Córnea (30 dias) → Rim (48h) → Fígado/Pâncreas (12–24h) → Coração/Pulmão (4–6h).<br>
+          <em>PC = Parada Cardíaca</em>
+        </div>
+      </div>
+
+      <div class="section-title-strip">🧪 Soluções de Conservação</div>
+
+      <div class="two-col">
+        <div class="mini-card">
+          <h5>Solução Collins</h5>
+          <p>Alta concentração de potássio, sulfato e fosfato de magnésio, glicose. Sódio em menor quantidade. <strong>Muito usada para conservação de rins.</strong></p>
+        </div>
+        <div class="mini-card">
+          <h5>Solução UW (Wisconsin)</h5>
+          <p>Conserva rins, fígado e pâncreas por períodos maiores que 24h. <strong>Pouco eficaz para intestinos, pulmão e coração</strong> (menor período de conservação nesses órgãos).</p>
+        </div>
+        <div class="mini-card">
+          <h5>Outras soluções</h5>
+          <ul>
+            <li>Solução salina balanceada</li>
+            <li>Ringer lactato</li>
+            <li>Plasma</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Brasil — Lista de espera (2025)</h5>
+          <p>~47.286 pessoas aguardam um órgão. ~33.260 aguardam córnea. Total: <strong>80.546 pessoas</strong>. SP concentra o maior número.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOADOR -->
+  <div class="section" id="tab-doador">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">👤</div>
+        <div>
+          <div class="card-title">O Doador — Critérios e Cuidados na UTI</div>
+          <div class="card-subtitle">Contraindicações, avaliação laboratorial e manutenção</div>
+        </div>
+      </div>
+
+      <div class="section-title-strip">🚫 Contraindicações para doação</div>
+
+      <div class="alert-box alert-danger">
+        <span class="alert-icon">❌</span>
+        <div>
+          <ul style="padding-left: 16px; font-size: 14px; color: #374151; line-height: 1.8;">
+            <li>Insuficiência orgânica (renal, hepática, cardíaca, pulmonar, pancreática, medular)</li>
+            <li>HIV positivo, Doença de Chagas, Hepatites B e C</li>
+            <li>Sepse ou Insuficiência de Múltiplos Órgãos (IMOS)</li>
+            <li>Neoplasias malignas (exceto tumor SNC restrito, carcinoma basocelular e carcinoma de cérvix in situ)</li>
+            <li>Doenças degenerativas crônicas transmissíveis</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-title-strip">🧪 Avaliação Laboratorial</div>
+
+      <div class="two-col">
+        <div class="mini-card">
+          <h5>Sorologia</h5>
+          <ul>
+            <li>VDRL</li>
+            <li>HbsAg</li>
+            <li>Anti-HCV</li>
+            <li>Citomegalovírus</li>
+            <li>Doença de Chagas</li>
+            <li>HLA</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Bioquímica</h5>
+          <ul>
+            <li>Sódio, Cloro, Potássio</li>
+            <li>Cálcio, Fósforo</li>
+            <li>Glicose, Creatinina</li>
+            <li>Provas de função hepática</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Hematologia</h5>
+          <ul>
+            <li>Hemograma completo</li>
+            <li>Tempo de protrombina</li>
+            <li>Tempo de tromboplastina parcial</li>
+            <li>Contagem de plaquetas</li>
+            <li>Grupo ABO</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h5>Bacteriologia</h5>
+          <ul>
+            <li>Gram e cultura de escarro</li>
+            <li>Urocultura</li>
+            <li>Hemoculturas</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-title-strip">🏥 Cuidados na UTI — Objetivos</div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Parâmetro</th>
+              <th>Meta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>PAS (Pressão Arterial Sistólica)</td><td><span class="badge badge-verde">90–100 mmHg</span></td></tr>
+            <tr><td>PVC (Pressão Venosa Central)</td><td><span class="badge badge-verde">10–12 cmH₂O</span></td></tr>
+            <tr><td>Diurese Urinária</td><td><span class="badge badge-verde">100–250 mL/h</span></td></tr>
+            <tr><td>Temperatura corporal</td><td><span class="badge badge-verde">> 35°C</span></td></tr>
+            <tr><td>Hematócrito</td><td><span class="badge badge-verde">25–30%</span></td></tr>
+            <tr><td>Saturação de O₂</td><td><span class="badge badge-verde">> 95%</span></td></tr>
+            <tr><td>pH arterial</td><td><span class="badge badge-verde">7,35–7,45</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box">
+        <h4>Tratamento de hipotensão</h4>
+        <p>Reposição volêmica vigorosa (cristaloides + coloides) ou Dopamina (10 μg/kg/min) ou outra droga vasoativa. VM: volume 10 mL/kg, PEEP 5 cmH₂O. Controle de hipotermia com focos de luz, infusão aquecida (37–40°C) e cobertor térmico.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="section" id="tab-quiz">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">❓</div>
+        <div>
+          <div class="card-title">Quiz de fixação</div>
+          <div class="card-subtitle">12 questões para garantir a aprovação</div>
+        </div>
+      </div>
+
+      <div class="score-bar">
+        <div>
+          <div class="score-label">Acertos</div>
+          <div class="score-num" id="score-display">0 / 0</div>
+        </div>
+        <button class="reset-btn" onclick="resetQuiz()">↺ Reiniciar quiz</button>
+      </div>
+
+      <div class="quiz-area" id="quiz-area"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+const questions = [
+  {
+    q: "Segundo a Resolução CFM 2.173/2017, qual é o principal critério estabelecido para a morte encefálica?",
+    opts: [
+      "Ausência de batimentos cardíacos por mais de 10 minutos",
+      "Critérios clínicos e exames complementares para diagnóstico de ME",
+      "Morte atestada por apenas um médico neurologista",
+      "Temperatura corporal abaixo de 35°C"
+    ],
+    ans: 1,
+    exp: "A Res. CFM 2.173/2017 define os critérios para diagnóstico de ME, incluindo avaliação clínica por dois médicos e exame complementar obrigatório."
+  },
+  {
+    q: "Qual é o intervalo mínimo entre os dois exames neurológicos para diagnóstico de ME em paciente acima de 2 anos?",
+    opts: ["30 minutos", "1 hora", "2 horas", "6 horas"],
+    ans: 1,
+    exp: "Em pacientes acima de 2 anos, o intervalo mínimo entre as avaliações neurológicas é de 1 hora, conforme Resolução CFM 1480/97."
+  },
+  {
+    q: "Qual tipo de transplante é feito entre indivíduos de espécies diferentes?",
+    opts: ["Autotransplante", "Alotransplante", "Isotransplante", "Xenotransplante"],
+    ans: 3,
+    exp: "O xenotransplante (ou heterotransplante/xenogênico) é realizado entre indivíduos de espécies diferentes. O mais comum é o alotransplante (mesma espécie, genética diferente)."
+  },
+  {
+    q: "No contexto da rejeição do enxerto, qual é o tipo mais RÁPIDO, ocorrendo em minutos?",
+    opts: ["Rejeição crônica", "Rejeição aguda celular", "Rejeição hiperaguda imediata", "Rejeição aguda humoral"],
+    ans: 2,
+    exp: "A rejeição hiperaguda imediata ocorre em minutos, mediada por anticorpos pré-formados no receptor. A forma acelerada ocorre em 1–5 dias."
+  },
+  {
+    q: "Qual medicamento imunossupressor é um metabólito fúngico que revolucionou a transplantação?",
+    opts: ["Azatioprina", "Metotrexate", "Ciclosporina", "OKT3"],
+    ans: 2,
+    exp: "A Ciclosporina e o Tacrolimus são derivados de fungos (metabólitos fúngicos) e revolucionaram a transplantação com sua potente atividade imunossupressora."
+  },
+  {
+    q: "Qual é o tempo máximo de preservação extracorpórea do coração após a doação?",
+    opts: ["4–6 horas", "12–24 horas", "Até 48 horas", "30 dias"],
+    ans: 0,
+    exp: "O coração (assim como os pulmões) deve ser transplantado em no máximo 4–6 horas após a retirada. É um dos órgãos com menor janela de preservação."
+  },
+  {
+    q: "Qual órgão pode ser preservado por até 48 horas fora do corpo?",
+    opts: ["Coração", "Fígado", "Rim", "Pulmão"],
+    ans: 2,
+    exp: "O rim pode ser preservado por até 48 horas. Pode ser retirado até 30 minutos após a parada cardíaca. Isso contribui para ser o órgão mais transplantado no Brasil."
+  },
+  {
+    q: "A DECH (Doença do Enxerto contra Hospedeiro) é mais associada a qual tipo de transplante?",
+    opts: ["Transplante renal", "Transplante de medula óssea", "Transplante hepático", "Transplante de córnea"],
+    ans: 1,
+    exp: "A DECH ocorre classicamente no transplante de medula óssea, quando as células do doador atacam os tecidos do receptor imunossuprimido. Afeta pele, fígado e TGI."
+  },
+  {
+    q: "Para o diagnóstico de morte encefálica, o paciente NÃO pode estar com temperatura corporal abaixo de:",
+    opts: ["32°C", "33°C", "34°C", "35°C"],
+    ans: 3,
+    exp: "O paciente não deve estar hipotérmico (temperatura menor que 35°C) para que o diagnóstico de ME seja válido. A hipotermia pode mimetizar os achados da ME."
+  },
+  {
+    q: "Qual solução é muito utilizada especificamente para conservação de rins e possui alta concentração de potássio?",
+    opts: ["Solução UW (Wisconsin)", "Solução de Collins", "Ringer Lactato", "Solução salina balanceada"],
+    ans: 1,
+    exp: "A Solução de Collins e Cols possui alta concentração de potássio, sulfato e fosfato de magnésio, sendo muito usada para conservação de rins."
+  },
+  {
+    q: "O transplante de pâncreas é indicado PRINCIPALMENTE para qual condição?",
+    opts: [
+      "Diabetes tipo 2 sem controle",
+      "Diabetes tipo 1 sem controle ou com complicações graves",
+      "Pancreatite aguda recorrente",
+      "Insuficiência pancreática exócrina"
+    ],
+    ans: 1,
+    exp: "O transplante de pâncreas está indicado para diabetes tipo 1 que não controla glicemia com insulina ou que apresenta complicações graves, como insuficiência renal."
+  },
+  {
+    q: "Qual é o objetivo de pressão venosa central (PVC) na manutenção do doador na UTI?",
+    opts: ["5–8 cmH₂O", "10–12 cmH₂O", "15–18 cmH₂O", "20–25 cmH₂O"],
+    ans: 1,
+    exp: "O objetivo é PVC de 10–12 cmH₂O, fazendo parte dos parâmetros de manutenção hemodinâmica do doador para preservar os órgãos em boas condições."
+  }
+];
+
+let scores = new Array(questions.length).fill(null);
+
+function buildQuiz() {
+  const area = document.getElementById('quiz-area');
+  area.innerHTML = '';
+  questions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.id = 'q-' + i;
+
+    const opts = q.opts.map((o, j) => {
+      const st = scores[i] !== null ?
+        (j === q.ans ? 'correct disabled' : (j === scores[i] && scores[i] !== q.ans ? 'wrong disabled' : 'disabled')) : '';
+      return `<button class="q-option ${st}" onclick="answer(${i},${j})" data-idx="${j}">${o}</button>`;
+    }).join('');
+
+    const feedShow = scores[i] !== null ? 'show' : '';
+    const feedClass = scores[i] === q.ans ? 'ok' : 'err';
+    const feedIcon = scores[i] === q.ans ? '✅' : '❌';
+    const feedText = scores[i] !== null ? `${feedIcon} <strong>${scores[i] === q.ans ? 'Correto!' : 'Incorreto.'}</strong> ${q.exp}` : q.exp;
+
+    div.innerHTML = `
+      <div class="q-num">Questão ${i+1} de ${questions.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="q-options">${opts}</div>
+      <div class="q-feedback ${feedClass} ${feedShow}" id="fb-${i}">${feedText}</div>
+    `;
+    area.appendChild(div);
+  });
+  updateScore();
+}
+
+function answer(qi, optIdx) {
+  if (scores[qi] !== null) return;
+  scores[qi] = optIdx;
+
+  const fb = document.getElementById('fb-' + qi);
+  const q = questions[qi];
+  const btns = document.querySelectorAll(`#q-${qi} .q-option`);
+
+  btns.forEach((btn, j) => {
+    btn.classList.add('disabled');
+    if (j === q.ans) btn.classList.add('correct');
+    else if (j === optIdx && optIdx !== q.ans) btn.classList.add('wrong');
+  });
+
+  fb.className = `q-feedback ${optIdx === q.ans ? 'ok' : 'err'} show`;
+  const icon = optIdx === q.ans ? '✅' : '❌';
+  fb.innerHTML = `${icon} <strong>${optIdx === q.ans ? 'Correto!' : 'Incorreto.'}</strong> ${q.exp}`;
+
+  updateScore();
+}
+
+function updateScore() {
+  const answered = scores.filter(s => s !== null).length;
+  const correct = scores.filter((s, i) => s === questions[i].ans).length;
+  document.getElementById('score-display').textContent = answered === 0 ? '0 / 0' : `${correct} / ${answered}`;
+}
+
+function resetQuiz() {
+  scores = new Array(questions.length).fill(null);
+  buildQuiz();
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
